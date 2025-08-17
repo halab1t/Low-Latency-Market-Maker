@@ -1,6 +1,8 @@
 import socket
 import time
 import json
+import matplotlib
+matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 from collections import deque
