@@ -31,7 +31,10 @@ def run_engine(socket_conn, data_path="data/first_sample_ticks.csv"):
         orders = risk.adjust_orders(orders)
 
         # Use separate fill simulator
-        cash, inventory = simulate_fills(orders, mid, cash, inventory)
+        cash, inventory, order_filled = simulate_fills(orders, mid, cash, inventory)
+
+        #Debug
+        print(f"Order filled: {order_filled}")
 
         # Send to execution engine (placeholder)
         for o in orders:
@@ -46,7 +49,8 @@ def run_engine(socket_conn, data_path="data/first_sample_ticks.csv"):
             "best_ask": ask,
             "my_bid": orders[0]["price"] if orders else None,
             "my_ask": orders[1]["price"] if len(orders) > 1 else None,
-            "inventory": inventory
+            "inventory": inventory,
+            "cash": cash
         }
         socket_conn.sendall((json.dumps(msg) + "\n").encode())
         time.sleep(0.05)

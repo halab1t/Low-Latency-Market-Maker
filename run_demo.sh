@@ -12,7 +12,7 @@ echo "----------------------------------------"
 
 # Run the main Python script
 echo "[RUN]  Starting market-making engine..."
-python3 src_python/main2.py & ENGINE_PID=$!
+python3 src_python/main.py & ENGINE_PID=$!
 
 sleep 1
 

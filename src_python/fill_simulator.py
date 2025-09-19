@@ -6,6 +6,7 @@ def fill_probability(mid, price, side):
     Closer to mid = higher chance; aggressive (crossing mid) = almost certain.
     """
     dist = abs(price - mid)
+    print(f"Price: {price}\nMid: {mid}\nDistance from mid: {dist}")
     decay_rate = 40.0
     if (side == "B" and price >= mid) or (side == "S" and price <= mid):
         return 0.95
@@ -20,7 +21,8 @@ def simulate_fills(orders, mid, cash, inventory):
         side = o["side"]
         price = o["price"]
         qty = o["qty"]
-
+        order_filled = False
+        print(f"Side: {side}")
         if fill_probability(mid, price, side) > 0.5:
             if side == "B":
                 cash -= price * qty
@@ -28,8 +30,9 @@ def simulate_fills(orders, mid, cash, inventory):
             else:
                 cash += price * qty
                 inventory -= qty
+            order_filled = True
 
-    return cash, inventory
+    return cash, inventory, order_filled
 
 def mark_to_market(cash, inventory, mid):
     """
