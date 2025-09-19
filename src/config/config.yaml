@@ -1,0 +1,7 @@
+data:
+  source: yahoo
+  symbol: AAPL
+  start_date: 2025-09-01
+  end_date: 2025-09-07
+simulation:
+  interval: 1m  # For intraday
